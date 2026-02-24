@@ -1,0 +1,196 @@
+.home-container {
+    height: 100vh;
+    width: 100%;
+    background-image: url('../../assets/nuevo-fondo-2.jpg');
+    background-size: contain;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 10vh;
+    text-align: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Overlay oscuro para mejor legibilidad */
+.home-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    position: relative;
+    gap: 5px;
+}
+
+/* Logo */
+.logo-wrapper {
+    margin-bottom: 15px;
+}
+
+.home-logo {
+    height: 80px;
+    width: auto;
+    filter: drop-shadow(2px 2px 8px rgba(0, 0, 0, 0.7));
+}
+
+/* Subtítulo */
+.brand-subtitle {
+    color: white;
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+    letter-spacing: 3px;
+    line-height: 1.1;
+}
+
+/* Contenedor de botones */
+.buttons-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+/* Botones */
+.btn-ingresar,
+.btn-productos,
+.btn-crear-cuenta {
+    display: inline-block;
+    padding: 12px 35px;
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid white;
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.btn-ingresar {
+    background: white;
+    color: #333;
+}
+
+.btn-ingresar:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+}
+
+.btn-productos,
+.btn-crear-cuenta {
+    background: transparent;
+    color: white;
+}
+
+.btn-productos:hover,
+.btn-crear-cuenta:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Texto informativo */
+.info-text {
+    color: white;
+    font-size: 0.8rem;
+    margin-top: 18px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+    max-width: 500px;
+    font-weight: 300;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .home-container {
+        background-attachment: scroll;
+        padding: 20px;
+        justify-content: center;
+    }
+
+    .home-logo {
+        height: 60px;
+    }
+
+    .brand-subtitle {
+        font-size: 1.8rem;
+    }
+
+    .buttons-container,
+    .secondary-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* Los motion.div wrappers de Framer Motion deben ocupar el ancho completo */
+    .buttons-container > div {
+        width: 100%;
+    }
+
+    .btn-ingresar,
+    .btn-productos,
+    .btn-crear-cuenta {
+        display: block;
+        width: 100%;
+        padding: 16px 20px;
+        box-sizing: border-box;
+    }
+
+    .info-text {
+        font-size: 0.85rem;
+        padding: 0 20px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .home-container {
+        padding: 16px;
+    }
+
+    .home-logo {
+        height: 50px;
+    }
+
+    .brand-subtitle {
+        font-size: 1.4rem;
+        letter-spacing: 1px;
+    }
+
+    .btn-ingresar,
+    .btn-productos,
+    .btn-crear-cuenta {
+        padding: 14px 20px;
+        font-size: 0.9rem;
+    }
+
+    .info-text {
+        font-size: 0.8rem;
+        padding: 0 10px;
+    }
+}
+ 
