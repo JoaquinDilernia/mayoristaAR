@@ -2,7 +2,7 @@
     height: 100vh;
     width: 100%;
     background-image: url('../../assets/nuevo-fondo-2.jpg');
-    background-size: contain;
+    background-size: cover;
     background-position: center bottom;
     background-repeat: no-repeat;
     background-color: #000;
